@@ -26,6 +26,7 @@ git clone https://github.com/yaroslavsamulik26-stack/lit-review-humanizer-skill 
 - `references/spec-template.md`: шаблон специфікації даних для агентів.
 - `references/style.md`: правила людського стилю (коротка версія humanizer).
 - `references/audit-checklist.md`: чекліст фінального аудиту.
+- `references/dashboard.md`: правила дашборду для даних з джерел (на основі dashboard-design).
 - `scripts/fetch_fulltext.py`: завантаження відкритих повних текстів за DOI (OpenAlex → doi.org → PDF).
 - `scripts/build_table.py`: збирання JSONL у xlsx або csv за конфігом.
 - `scripts/style_lint.py`: перевірка тексту на ознаки ШІ-стилю.
