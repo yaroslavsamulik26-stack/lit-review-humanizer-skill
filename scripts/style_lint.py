@@ -7,7 +7,7 @@
 import json, re, sys
 
 RULES = [
-    ("тире у прозі", re.compile(r"(?<!\d)\s[—–]\s|(?<![\d\s«"])—(?![\d»"])|\s--\s")),
+    ("тире у прозі", re.compile(r"(?<!\d)\s[—–]\s|(?<![\d\s«])—(?![\d»])|\s--\s")),
     ("не X, а Y", re.compile(r"\bне (?:просто|лише|тільки)\b[^.]{0,80}\b(?:а|але й|а й)\b|\bnot (?:just|only|merely)\b[^.]{0,80}\bbut\b|[Цц]е не означає[^.]*\.\s*[Цц]е означає|\bit'?s not\b[^.]{0,60}\bit'?s\b", re.I)),
     ("псевдоглибина", re.compile(r"\b(?:насправді|по суті|в своїй основі|ключове питання|серце проблеми|at its core|the real question|fundamentally)\b", re.I)),
     ("розгін", re.compile(r"\b(?:давайте розберемо|давайте розберемося|ось що (?:треба|потрібно) знати|без зайвих слів|let'?s dive|here'?s what you need|without further ado)\b", re.I)),
