@@ -9,7 +9,7 @@
   "labels": {"object": "Культура", "group": "Зона", "ae": "AE, кг/кг"},
   "group_by": ["object", "group", "conditions"],
   "numeric": {
-    "ae": {"label": "AE — медіана (мін–макс)", "exclude_if": "змішан|derived"},
+    "ae": {"label": "AE — медіана (мін–макс)", "exclude_if": "змішан|derived", "mixed_label": "з N і K"},
     "max_n": {"label": "Стеля — медіана (мін–макс)", "plateau": true}
   },
   "dedup_key": ["doi", "object", "group", "conditions", "years", "notes_key"],
@@ -98,9 +98,16 @@ def summary(rows, cfg):
         row = {cfg["labels"].get(f, f): v for f, v in zip(cfg["group_by"], k)}
         for field, spec in cfg.get("numeric", {}).items():
             ex = re.compile(spec["exclude_if"], re.I) if spec.get("exclude_if") else None
-            vals = [lead_number(r.get(field, ""), spec.get("plateau", False)) for r in g
-                    if not (ex and ex.search(r.get(field, "") + " " + r.get("notes", "") + " " + r.get("verification", "")))]
-            row[spec["label"]] = fmt(vals) or ("немає даних" if not any(r.get(field) for r in g) else "чисел немає")
+            def hit(r):
+                return bool(ex and ex.search(r.get(field, "") + " " + r.get("notes", "") + " " + r.get("verification", "")))
+            vals = [lead_number(r.get(field, ""), spec.get("plateau", False)) for r in g if not hit(r)]
+            mixed = [lead_number(r.get(field, ""), spec.get("plateau", False)) for r in g if hit(r)]
+            if fmt(vals):
+                row[spec["label"]] = fmt(vals)
+            elif fmt(mixed):
+                row[spec["label"]] = f"лише змішані ({spec.get('mixed_label', 'виключені з медіани')}): {fmt(mixed)}"
+            else:
+                row[spec["label"]] = "немає даних" if not any(r.get(field) for r in g) else "чисел немає"
         row["Рядків"] = len(g_all)
         row["Джерела"] = "; ".join(sorted({f'{r.get("authors", "").split(",")[0]} {r.get("pub_year", "")}'.strip() for r in g}))[:800]
         out.append(row)

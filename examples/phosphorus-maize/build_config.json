@@ -1,0 +1,60 @@
+{
+  "raw_glob": "raw/*.jsonl",
+  "out": "phosphorus_maize.xlsx",
+  "labels": {
+    "object": "Культура",
+    "group": "Зона",
+    "conditions": "Водний режим",
+    "soil_p": "Рухомий P у ґрунті"
+  },
+  "group_by": [
+    "object",
+    "group",
+    "conditions"
+  ],
+  "numeric": {
+    "ae_p": {
+      "label": "AE за P2O5, кг/кг — медіана (мін–макс)",
+      "exclude_if": "змішане|derived",
+      "mixed_label": "разом з N або K"
+    },
+    "p_max": {
+      "label": "Стеля P2O5, кг/га (плато доведене)",
+      "plateau": true
+    },
+    "yield_gain_t_ha": {
+      "label": "Прибавка від P, т/га",
+      "exclude_if": "змішане|derived",
+      "mixed_label": "разом з N або K"
+    }
+  },
+  "dedup_key": [
+    "doi",
+    "object",
+    "group",
+    "conditions",
+    "application",
+    "p_rates_tested",
+    "years"
+  ],
+  "old_before": 2005,
+  "normalize": {
+    "group": [
+      [
+        "^аналог:\\s*",
+        ""
+      ]
+    ],
+    "conditions": [
+      [
+        "^богара.*",
+        "богара"
+      ],
+      [
+        "^зрош.*",
+        "зрошення"
+      ]
+    ]
+  },
+  "method_md": "METHOD.md"
+}
