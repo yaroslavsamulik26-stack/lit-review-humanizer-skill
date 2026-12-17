@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фосфор і кукурудза: Лісостеп</title>
+<style>
+:root{
+  --page:#f8f8f6;--card:#fff;--soft:#f1f1ef;--ink:#17171a;--ink2:#48484d;--muted:#66666d;
+  --line:rgb(0 0 0/.075);--line2:rgb(0 0 0/.14);--accent:#3e63dd;--warn:#c98a00;--tip:#1f2530;
+  --shadow:0 1px 2px rgb(0 0 0/.04),0 1px 1px rgb(0 0 0/.02);
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#0b0b0d;--card:#141417;--soft:#1c1c20;--ink:#f3f3f5;--ink2:#c4c4ca;--muted:#8c8c95;
+  --line:rgb(255 255 255/.08);--line2:rgb(255 255 255/.16);--accent:#7b96ff;--warn:#f6b100;--tip:#2a3548;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:24px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
+h1{font-size:18px;font-weight:600;margin:0 auto 0 0}
+.pill{border:1px solid var(--line2);border-radius:999px;padding:4px 12px;color:var(--ink2);background:var(--card);font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{padding:16px 18px;cursor:default}
+.k-label{color:var(--muted);font-size:13px}
+.k-num{font-size:30px;font-weight:600;margin:4px 0 2px;letter-spacing:-.01em}
+.k-base{color:var(--muted);font-size:12.5px}
+.warn-chip .k-base::after{content:"змішане";margin-left:8px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--ink)}
+.warn-big .k-num{color:var(--warn)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:start}
+.panel{padding:16px 18px}
+.p-title{font-weight:600;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+.p-title small{color:var(--muted);font-weight:500}
+svg{width:100%;height:auto;display:block}
+svg .grid{stroke:var(--line)} svg .axis{fill:var(--muted);font-size:11px}
+svg .med{stroke:var(--accent);stroke-dasharray:3 3;opacity:.6}
+svg .lab{fill:var(--ink2);font-size:12px} svg .val{fill:var(--ink);font-size:12px;font-weight:600}
+svg .stem{stroke:var(--line2);stroke-width:1.5}
+svg .dot{fill:var(--accent);stroke:var(--card);stroke-width:2;cursor:default}
+svg .dot.ver-abs{fill:color-mix(in srgb,var(--accent) 45%,var(--card))}
+svg .dot.ver-snip{fill:var(--card);stroke:var(--accent);stroke-dasharray:2 2}
+svg .dot.mix{stroke:var(--warn);stroke-width:2.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse}
+th{color:var(--muted);font-weight:500;font-size:12.5px;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.r,td.num,td.c-empty,td.c-warn{text-align:right}
+tr:hover td{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+td.src a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2)}
+td.src a:hover{color:var(--accent);border-color:var(--accent)}
+.c-ok{color:var(--ink)}
+.c-mixed{color:var(--ink);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.c-empty{color:var(--muted)}
+.c-warn{color:var(--ink);background:color-mix(in srgb,var(--warn) 30%,transparent)}
+.ver{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;cursor:default}
+.ver-full{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink)}
+.ver-abs{background:var(--soft);color:var(--ink2)}
+.ver-snip{border:1px dashed var(--line2);color:var(--muted)}
+#tip{position:fixed;pointer-events:none;max-width:340px;background:var(--tip);color:#f3f3f5;font-size:12.5px;line-height:1.45;padding:8px 11px;border-radius:9px;box-shadow:0 12px 32px -8px rgb(0 0 0/.3);opacity:0;transition:opacity .12s}
+@media (max-width:1000px){.main{grid-template-columns:1fr}}
+@media (max-width:640px){th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){display:none}td{padding:7px 5px}
+  svg .val{font-size:15px}svg .axis{font-size:14px}th:nth-child(6),td:nth-child(6){display:none}.ver{font-size:11px;padding:1px 6px}.wrap{padding:10px}.panel{padding:12px}
+  .kpis{grid-template-columns:1fr 1fr}.wrap{padding:14px}.k-num{font-size:24px}.tbl{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Фосфор → кукурудза на зерно</h1>
+    <span class="pill">Лісостеп + аналоги</span>
+    <span class="pill">P₂O₅, кг/га</span>
+    <span class="pill">9 рядків · 2005–2026</span>
+  </header>
+
+  <section class="kpis">{{KPIS}}</section>
+
+  <section class="main">
+    <div class="card panel">
+      <div class="p-title">AE за дослідом <small>кг зерна / кг P₂O₅</small></div>
+      {{CHART}}
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>стаття (повний текст)</span>
+        <span><i style="background:color-mix(in srgb,var(--accent) 45%,var(--card))"></i>анотація</span>
+        <span><i style="border:2.5px solid var(--warn);width:8px;height:8px"></i>змішане з N/K</span>
+        <span><i style="border-top:1.5px dashed var(--accent);border-radius:0;height:0;width:14px"></i>медіана</span>
+      </div>
+    </div>
+    <div class="card panel tbl">
+      <div class="p-title">Доказ за джерелом</div>
+      <table>
+        <thead><tr><th>Джерело</th><th>Країна</th><th>Зона</th><th class="r">Прибавка, т/га</th><th class="r">AE</th><th class="r">Плато</th><th>Перевірка</th></tr></thead>
+        <tbody>{{GRID}}</tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const tip=document.getElementById('tip');
+document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
+  tip.textContent=t.dataset.tip;tip.style.opacity=1});
+document.addEventListener('pointermove',e=>{const w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;
+  tip.style.left=x+'px';tip.style.top=y+'px'});
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest('[data-tip]'))tip.style.opacity=0});
+</script>
+</body>
+</html>
